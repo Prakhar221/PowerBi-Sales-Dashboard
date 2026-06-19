@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "1e171a3e46b8adb6005a",
+  "position": {
+    "x": 0.22006720608698827,
+    "y": 0,
+    "z": 0,
+    "height": 720.41407728772685,
+    "width": 63.465049665823557,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Close Nav",
+    "groupMode": "ScaleMode"
+  }
+}

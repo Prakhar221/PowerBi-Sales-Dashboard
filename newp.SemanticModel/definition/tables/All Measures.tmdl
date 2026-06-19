@@ -1,0 +1,191 @@
+table 'All Measures'
+	lineageTag: d9415119-76dc-4e67-a3ed-4132c9f3aeec
+
+	measure 'Total Revenue' =
+			SUMX(
+			    'Sales Data',
+			    'Sales Data'[OrderQuantity]
+			    *
+			    RELATED('Product Lookup'[ProductPrice])
+			)
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 1e11a42a-18c3-4f79-b763-10c6c9960263
+
+	measure 'Total Cost' =
+			SUMX(
+			    'Sales Data',
+			    'Sales Data'[OrderQuantity]
+			    *
+			    RELATED('Product Lookup'[ProductCost])
+			)
+		lineageTag: dfe61b75-1f3c-4e70-bb42-5df188863453
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = [Total Revenue] - [Total Cost]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 65af1077-9786-4ebd-96f3-f2827e7567b4
+
+	measure 'Total Orders' =
+			DISTINCTCOUNT(
+			    'Sales Data'[OrderNumber])
+		formatString: 0
+		lineageTag: 2011bea8-af09-4bed-b2e3-ae312b3f4afd
+
+	measure 'Quantity Sold' =
+			
+				SUM(
+			    'Sales Data'[OrderQuantity]
+				)
+		formatString: 0
+		lineageTag: e340a210-2205-40d7-8176-f43df0276e0e
+
+	measure 'Quantity Returned' =
+			
+				SUM(
+			    'Returns Data'[ReturnQuantity]
+				)
+		formatString: 0
+		lineageTag: 864adec7-0029-40e3-bf6f-275cd8cfe8e3
+
+	measure 'Return Rate' =
+			
+			DIVIDE(
+			    [Quantity Returned],
+			    [Quantity Sold],
+			    "No Sales"
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 7d0b90cc-950a-46fd-8f5c-ca484c9cd025
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			        -1,
+			        MONTH
+			   )
+			)
+		lineageTag: 6d46df2e-6a49-4fbc-af7d-413b0ef90d99
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Month Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			        -1,
+			        MONTH
+			   )
+			)
+		formatString: 0
+		lineageTag: 5da6d268-10ed-4619-885f-5e1ab30415e1
+
+	measure 'Total Returns' =
+			
+			COUNT(
+			    'Returns Data'[ReturnQuantity]
+			)
+		formatString: 0
+		lineageTag: 488db301-caef-4cb4-8788-530d529e9306
+
+	measure 'Previous Month Returns' =
+			
+			CALCULATE(
+			    [Total Returns],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0
+		lineageTag: 3df979b5-dd6c-4331-8107-8d722da66539
+
+	measure 'Target Revenue' = [Total Revenue]*1.1
+		lineageTag: 1ce2ea5a-d6d9-4d68-88a4-f0933aa111cd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Target Order' = [Total Orders]*1.1
+		lineageTag: 3a9f0644-cc2c-40b1-b175-5c3b221c7dc6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Target Profit' = [Total Profit]*1.1
+		lineageTag: 6212e909-5825-4021-bae3-aefbd393ce94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Retail Price' =
+			
+			AVERAGE(
+			    'Product Lookup'[ProductPrice]
+			)
+		lineageTag: 56c51b4b-5f40-4386-a95b-70cab1487145
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Adjusted Revenue' =
+			
+			SUMX(
+			    'Sales Data',
+			    'Sales Data'[OrderQuantity]
+			    *
+			   [Adjusted Price])
+		lineageTag: fe160b6a-9018-4360-806e-31939372a9b6
+
+	measure 'Adjusted Price' = [Average Retail Price] * (1 + 'Price Adjustment (%)'[Price Adjustment (%) Value])
+		lineageTag: 0b1e60d9-5e1f-467c-a7f8-bf865becc5ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Revenue per Customer' = ```
+			
+			DIVIDE(
+			    [Total Revenue], 
+			    [Total Customers]
+			)
+			```
+		lineageTag: cc0ee197-f500-4aa1-b1c6-1d36d4e1da46
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT(
+			    'Sales Data'[CustomerKey]
+			)
+		formatString: 0
+		lineageTag: 98e5fe3d-4100-4e4d-9f92-0d61a44a796d
+
+	measure 'Adjusted Profit' =
+			
+			[Adjusted Revenue] - [Total Cost]
+		lineageTag: 700ead1c-fe8d-4f57-9271-72cc13207fe3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 7f1dd8e1-8cac-4d74-87fa-7d140ad770e7
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'All Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

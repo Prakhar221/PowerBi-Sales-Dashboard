@@ -1,0 +1,36 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Calendar Lookup","Customer Lookup","Product Category","Product Lookup","Product Subcategories","Returns Data","Sales Data 2020","Sales Data 2021","Sales Data 2022","Territory Lookup","Sales Data","All Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Calendar Lookup'
+ref table DateTableTemplate_31210632-b9b9-49e8-8b90-6984b3fc5fd0
+ref table LocalDateTable_f32ec293-21d0-4680-9b24-da217513016a
+ref table 'Customer Lookup'
+ref table LocalDateTable_463abb4a-feae-484b-be61-bd3829abb775
+ref table 'Product Category'
+ref table 'Product Lookup'
+ref table 'Product Subcategories'
+ref table 'Returns Data'
+ref table 'Territory Lookup'
+ref table 'Sales Data'
+ref table LocalDateTable_f5b50bf3-2645-4f1c-b6be-af1f5ee33746
+ref table LocalDateTable_7b3eea1a-3c27-42d1-831f-fb65d3b95d3b
+ref table LocalDateTable_707ae673-d9e8-41cc-b462-af9308511015
+ref table 'All Measures'
+ref table LocalDateTable_6c15a4cd-a6f4-4215-95ff-15ffe2512e8f
+ref table 'Price Adjustment (%)'
+ref table 'Product Selection Matric'
+ref table 'Customer Selection Metric'
+
+ref cultureInfo en-IN
+

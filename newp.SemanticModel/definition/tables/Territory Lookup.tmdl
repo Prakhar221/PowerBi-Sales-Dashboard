@@ -1,0 +1,49 @@
+table 'Territory Lookup'
+	lineageTag: 3af81670-ba1e-4d61-acda-b075983aaaa8
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: da0e9bca-ce00-4261-90a8-6956d0f04584
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 8d3436f7-8c82-4120-9256-85cbc24f70c2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 263874ed-ec40-4e0c-b538-e940dfe39999
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 47318d5c-cc74-4891-a57d-3ff75341808d
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Territory Lookup' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\prakh\Downloads\Data.xlsx"), null, true),
+				    #"Territory Lookup_Sheet" = Source{[Item="Territory Lookup",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Territory Lookup_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,64 @@
+DEFINE
+    MEASURE 'All Measures'[Total Revenue] = SUMX(
+    'Sales Data',
+    'Sales Data'[OrderQuantity]
+    *
+    RELATED('Product Lookup'[ProductPrice])
+)
+    MEASURE 'All Measures'[Total Cost] = SUMX(
+    'Sales Data',
+    'Sales Data'[OrderQuantity]
+    *
+    RELATED('Product Lookup'[ProductCost])
+)
+    MEASURE 'All Measures'[Total Profit] = [Total Revenue] - [Total Cost]
+    MEASURE 'All Measures'[Total Orders] = DISTINCTCOUNT(
+    'Sales Data'[OrderNumber])
+	MEASURE 'All Measures'[Quantity Sold] = 
+	SUM(
+    'Sales Data'[OrderQuantity]
+	)
+	MEASURE 'All Measures'[Quantity Returned] = 
+	SUM(
+    'Returns Data'[ReturnQuantity]
+	)
+	MEASURE 'All Measures'[Return Rate] = 
+DIVIDE(
+    [Quantity Returned],
+    [Quantity Sold],
+    "No Sales"
+)
+
+
+MEASURE 'All Measures'[Previous Month Revenue] = 
+CALCULATE(
+    [Total Revenue],
+    DATEADD(
+        'Calendar Lookup'[Date],
+        -1,
+        MONTH
+   )
+)
+MEASURE 'All Measures'[Previous Month Orders] = 
+CALCULATE(
+    [Total Orders],
+    DATEADD(
+        'Calendar Lookup'[Date],
+        -1,
+        MONTH
+   )
+)
+MEASURE 'All Measures'[Total Returns] = 
+COUNT(
+    'Returns Data'[ReturnQuantity]
+)
+
+MEASURE 'All Measures'[Previous Month Returns] = 
+CALCULATE(
+    [Total Returns],
+    DATEADD(
+        'Calendar Lookup'[Date],
+        -1,
+        MONTH
+    )
+)

@@ -1,0 +1,42 @@
+expression 'Sales Data 2020' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\prakh\Downloads\Data.xlsx"), null, true),
+		    #"Sales Data 2020_Sheet" = Source{[Item="Sales Data 2020",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Sales Data 2020_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderDate", type date}, {"StockDate", type date}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 9db30dc2-dfe6-4fc8-9b34-17a238bba633
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Sales Data 2021' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\prakh\Downloads\Data.xlsx"), null, true),
+		    #"Sales Data 2021_Sheet" = Source{[Item="Sales Data 2021",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Sales Data 2021_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderDate", type date}, {"StockDate", type date}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 838c8b87-fecb-4563-ae31-1b7f94c53fb8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Sales Data 2022' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\prakh\Downloads\Data.xlsx"), null, true),
+		    #"Sales Data 2022_Sheet" = Source{[Item="Sales Data 2022",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Sales Data 2022_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderDate", type date}, {"StockDate", type date}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 07d21dd6-16f9-4a2e-8fd9-7d3e10d2b820
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

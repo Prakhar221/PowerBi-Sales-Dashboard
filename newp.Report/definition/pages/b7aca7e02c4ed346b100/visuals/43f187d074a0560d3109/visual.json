@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "43f187d074a0560d3109",
+  "position": {
+    "x": 10,
+    "y": 0,
+    "z": 2000,
+    "height": 720.29962546816478,
+    "width": 190.56179775280899,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Open Nav",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

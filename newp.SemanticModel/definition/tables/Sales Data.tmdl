@@ -1,0 +1,95 @@
+table 'Sales Data'
+	lineageTag: df161e6e-72ca-4ea3-8705-6a6bf0542709
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6be4b3c-80a4-4bf9-ae96-d9f3feaef5b2
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StockDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fcd2b79b-9d74-418c-a78a-bae743f54c12
+		summarizeBy: none
+		sourceColumn: StockDate
+
+		variation Variation
+			isDefault
+			relationship: 620adfc0-7c64-45e2-8192-63db3b75d843
+			defaultHierarchy: LocalDateTable_f5b50bf3-2645-4f1c-b6be-af1f5ee33746.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OrderNumber
+		dataType: string
+		lineageTag: a878da8e-f42f-4913-8d06-a3e40b1c7f8c
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: df8bf0d1-bc65-4582-bc70-351520650ca3
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 883435ef-072b-4c47-88b6-e6fe0e461c3d
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b9d031d1-6395-4c69-9207-9232d0a0e336
+		summarizeBy: count
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineItem
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ddb7d9d-ff09-4aac-b859-e7fc1dc912b4
+		summarizeBy: sum
+		sourceColumn: OrderLineItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f3a9d26-f043-4f51-a503-53674a06820f
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Data' = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({#"Sales Data 2020", #"Sales Data 2021", #"Sales Data 2022"})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

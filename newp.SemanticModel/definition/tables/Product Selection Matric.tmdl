@@ -1,0 +1,51 @@
+table 'Product Selection Matric'
+	lineageTag: 325ee225-efe2-4cd8-b354-803fd176653a
+
+	column 'Product Selection Matric'
+		lineageTag: a6a7fa8e-a41b-467c-8548-b6ad8cacf5da
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Product Selection Matric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Product Selection Matric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Selection Matric Fields'
+		isHidden
+		lineageTag: c5928272-a0dc-4a75-a034-e818c9a6a6c9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Product Selection Matric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Selection Matric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 39b20303-011a-4519-95cf-224fc81137d7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Selection Matric' = calculated
+		mode: import
+		source =
+				{
+				    ("Orders", NAMEOF('All Measures'[Total Orders]), 0),
+				    ("Revenue", NAMEOF('All Measures'[Total Revenue]), 1),
+				    ("Profit", NAMEOF('All Measures'[Total Profit]), 2),
+				    ("Returns", NAMEOF('All Measures'[Total Returns]), 3),
+				    ("Return Rate", NAMEOF('All Measures'[Return Rate]), 4)
+				}
+
+	annotation PBI_Id = 5fa2f1a276c748b18043ea6354b05c18
+
